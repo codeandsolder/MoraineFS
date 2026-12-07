@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@535f288802c214caaa93b255abb8d525094729d8 # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@5a7722ed475948e9e0e849bf61f51624a33388ea # main
     with:
       ban-python-outside-ci: true
 
