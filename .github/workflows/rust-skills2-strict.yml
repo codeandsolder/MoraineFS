@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@e9b1e0c9a4ec0009f1d2281d7f24ce687e681b82 # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@18617088f4132c8396cd2add2c88ae9057355e4a # main
     with:
       ban-python-outside-ci: true
 
@@ -22,7 +22,7 @@ jobs:
     name: MoraineFS strict merge gate
     needs: [strict-rust]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@fbb133ac4b86144b20347c514df27aed72253ab9 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@1e56d0136a426d2aff1096e95e66f4aea6ffff50 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
