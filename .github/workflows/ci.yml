@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   check:
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@91bb8d966fdf886f55ef45916a46108c18e68789 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@aa95065490668c0bbbe620ac5a3c40b23def0da7 # main
     with:
       command: make check
 
@@ -22,7 +22,7 @@ jobs:
     name: MoraineFS build merge gate
     needs: [check]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@91bb8d966fdf886f55ef45916a46108c18e68789 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@aa95065490668c0bbbe620ac5a3c40b23def0da7 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
