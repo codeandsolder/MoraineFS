@@ -26,10 +26,32 @@ impl Generation {
     ///
     /// Returns an error if a timestamp cannot be represented as signed nanoseconds.
     pub fn from_metadata(metadata: &fs::Metadata) -> io::Result<Self> {
+        Self::from_parts(
+            metadata.len(),
+            (metadata.mtime(), metadata.mtime_nsec()),
+            (metadata.ctime(), metadata.ctime_nsec()),
+        )
+    }
+
+    /// Build a generation fingerprint from the directory walk's metadata.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a timestamp cannot be represented as signed nanoseconds.
+    pub fn from_walk_metadata(metadata: &walkdir::Metadata) -> io::Result<Self> {
+        use walkdir::os::unix::MetadataExt;
+        Self::from_parts(
+            metadata.len(),
+            (metadata.mtime(), metadata.mtime_nsec()),
+            (metadata.ctime(), metadata.ctime_nsec()),
+        )
+    }
+
+    fn from_parts(size: u64, mtime: (i64, i64), ctime: (i64, i64)) -> io::Result<Self> {
         Ok(Self {
-            size: metadata.len(),
-            mtime_ns: nanoseconds(metadata.mtime(), metadata.mtime_nsec())?,
-            ctime_ns: nanoseconds(metadata.ctime(), metadata.ctime_nsec())?,
+            size,
+            mtime_ns: nanoseconds(mtime.0, mtime.1)?,
+            ctime_ns: nanoseconds(ctime.0, ctime.1)?,
         })
     }
 }
@@ -203,5 +225,28 @@ pub fn remove_if_exists(path: &Path) -> io::Result<()> {
         Ok(()) => Ok(()),
         Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
         Err(error) => Err(error),
+    }
+}
+
+#[cfg(test)]
+mod metadata_tests {
+    use super::*;
+
+    #[test]
+    fn walk_metadata_preserves_generation_fingerprint() -> io::Result<()> {
+        let directory = tempfile::tempdir()?;
+        let path = directory.path().join("object");
+        fs::write(&path, b"generation")?;
+        let direct = Generation::from_metadata(&fs::symlink_metadata(&path)?)?;
+        let walk = WalkDir::new(directory.path())
+            .min_depth(1)
+            .into_iter()
+            .next()
+            .ok_or_else(|| io::Error::other("missing fixture object"))?
+            .map_err(io::Error::other)?;
+        let cached = Generation::from_walk_metadata(&walk.metadata().map_err(io::Error::other)?)?;
+        assert_eq!(cached, direct);
+        assert_eq!(cached.size, 10);
+        Ok(())
     }
 }
