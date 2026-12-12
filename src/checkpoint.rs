@@ -636,7 +636,7 @@ impl Checkpointer {
                 continue;
             };
             seen = seen.saturating_add(1);
-            let generation = Generation::from_metadata(&metadata)?;
+            let generation = Generation::from_walk_metadata(&metadata)?;
             let clean = self.store.read_generation(&source)? == Some(generation);
             let created = self.journal.create_marker_exists(&source)?;
             let renamed = self.journal.rename_marker_exists(&source)?;
