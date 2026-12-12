@@ -15,13 +15,13 @@ permissions:
 
 jobs:
   duplicates:
-    uses: codeandsolder/ci-workflows/.github/workflows/clone-regression.yml@075b7e65e7de6dd24c685af1479f809ec579253b # main
+    uses: codeandsolder/ci-workflows/.github/workflows/clone-regression.yml@34fe4fa7a8b2c073242d9fa795369485f8647b1e # main
 
   merge-gate:
     name: MoraineFS duplication merge gate
     needs: [duplicates]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@075b7e65e7de6dd24c685af1479f809ec579253b # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@34fe4fa7a8b2c073242d9fa795369485f8647b1e # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
