@@ -22,7 +22,7 @@ jobs:
     name: MoraineFS strict merge gate
     needs: [strict-rust]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@aa5d516e68e939b06e8a7ba5f3f7eb23e7763457 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@d44d209f78ffef4bb18dfb6dedbb758e1690dab3 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
